@@ -21,7 +21,8 @@
     - [indexアクションの実装](https://github.com/iruma-tea/laravel-base/blob/main/app/Http/Controllers/MessageController.php#L12)
 
 ## 2.4 ルーティングの設定
-- TBD
+- MessageController#indexアクションのルーティング設定
+  - [indexアクションのルーティング設定](https://github.com/iruma-tea/laravel-base/blob/main/routes/web.php#L21)
 
 ## 2.5 ビューの生成
 - TBD
