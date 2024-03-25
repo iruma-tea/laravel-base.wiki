@@ -39,3 +39,18 @@ LaravelではEloquentというライブラリがORMapperを実現している。
 |update|レコードを更新するさいにはupdateメソッドを使用する|$category->title = 'management'; <br /> $category->update();|
 |delete|レコードを削除する|$category = Category::find(1); <br /> $category->delete();|
 |destroy|主キーを渡すことでレコードを削除する|Category::destroy(2)|
+
+## 4.4. シーディング
+Laravelにはデータベースのレコードをまとめて登録する機能があり、**シーディング**と呼ばれる。
+マスターデータやテストデータの登録など、開発時に登録されていてほしいデータの準備に便利
+
+- シーディングの手順
+  1. シーダーファイルを作成する
+     1. `php artisan make:seeder CategoryTableSeeder`
+     2. CategoryTableSeederはシーダーファイル名。シーダーファイルはdatabase/seedersフォルダに格納される。
+     3. **run** メソッドにレコードを登録する処理を追加する
+  2. シーターファイルを実行対象にする
+     1. database/sedders/DatabaseSeeder.phpで作成したシーダーファイルをシーディングの対象になるように追記する
+     2. `$this->call(CategoriesTableSeeder::class);`
+  3. シーディングを実行する 
+     1. `php artisan db:seed`
