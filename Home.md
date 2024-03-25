@@ -4,4 +4,4 @@
 
 ## 1. 開発環境の構築
 開発環境の構築については以下のページを参照  
-**[開発環境の準備](01-environment/Environment.md)**
+**[開発環境の準備](https://github.com/iruma-tea/laravel-base/wiki/Environment)**
