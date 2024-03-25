@@ -2,3 +2,6 @@
 ![基礎から学ぶLaravel](https://www.c-r.com/book/images/l/86354-417-8_l.jpg)  
 ↑学習用リポジトリです。
 
+## 1. 開発環境の構築
+開発環境の構築については以下のページを参照  
+**[開発環境の準備](01-environment/Environment.md)**
