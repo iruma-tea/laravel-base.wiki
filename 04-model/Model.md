@@ -11,3 +11,31 @@ LaravelではEloquentというライブラリがORMapperを実現している。
 - `php artisan make:model Book`
 - `php artisan make:model Author`
 - `php artisan make:model AuthorDetail`
+
+### 4.2.1 モデルの操作確認(CLI)
+ **Tinker**を利用してモデルによるレコードのCRUD操作を確認する
+- Tinkerの起動
+  - `php artisan tinker`
+
+### 4.2.2. マスアサインメント脆弱性
+クライアントから更新されてくない値を渡され、更新されてしまう脆弱性。  
+モデルの更新許可は以下のメンバー変数を定義することで更新を可能とする。
+
+|メンバー変数名|説明|
+|:---|:---|
+|protected $fillable|変更を許可する列名を配列で渡す(ホワイトリスト方式)|
+|protected $guarded|変更を許可しない列名を配列で渡す(ブラックリスト方式)|
+
+## 4.3. モデルの操作
+
+|メソッド|説明|使用例|
+|:---|:---|:---|
+|save|レコードを登録する|$category = new Category();<br /> $category->title = 'programming';<br /> $category->save()|
+|create|レコードを登録する|Category::create(['title' => 'design',]);|
+|find|主キーを条件に1件レコードを取得する|Category::find(1);|
+|findOrFail|データが存在しないとき、エラーを返却する|Category::findOrFail(3);|
+|all|テーブルのレコードを全件取得する|Category::all();|
+|where|条件付きでレコードを取得する|Category::where('title', '=', 'programming')->get();|
+|update|レコードを更新するさいにはupdateメソッドを使用する|$category->title = 'management'; <br /> $category->update();|
+|delete|レコードを削除する|$category = Category::find(1); <br /> $category->delete();|
+|destroy|主キーを渡すことでレコードを削除する|Category::destroy(2)|
