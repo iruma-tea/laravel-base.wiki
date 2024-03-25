@@ -54,6 +54,15 @@
 |default(value)|引数に指定した値をデフォルト値にする|  
 |unique()|ユニーク制約を付与する|  
 
+#### 3.1.3.3. テーブル定義変更時に使う主なメソッド
+|メソッド|説明|
+|:---|:---|  
+|$table->dropColumn('name')|name列を削除する|
+|$table->renameColumn('a', 'b')|a列をb列に変更する|
+|$table->string('name', 10)|VARCHAR(10)型のname列を追加する|
+|$table->string('name', 10)->change()|name列のサイズを10に変更する|
+|$table->string('name', 10)->nullable()->change()|name列のサイズを10に変更後、NULLの登録を許容する|
+
 ### 3.1.4 マイグレートとロールバック
 
 - マイグレートしてデータベースに定義を反映する
@@ -62,3 +71,38 @@
   - `php artisan migrate:rollback`
 - 全てのマイグレートをロールバック
   - `php artisan migrate:reset`
+
+### 3.1.5 テーブル仕様変更
+- 書籍テーブルの著者列を削除する
+  - 仕様変更などで書籍テーブルの定義を変更する場合、新しくマイグレーションファイルを作成する。
+    - `php artisan make:migration drop_column_author_from_books_table --table=books`
+- 著者テーブル、著者詳細テーブルを作成する
+  - `php artisan make:migration create_authors_table --create=authors`
+  - `php artisan make:migration create_author_details_table --create=author_details`
+- 著者書籍テーブルを作成する
+  - `php artisan make:migration create_author_book_table --create=author_book`
+
+#### 3.1.5.1 著者テーブルのレイアウト
+|名前|型|制約など|
+|:---|:---|:---|
+|id|BIGINT UNSIGNED|AUTO_INCREMENT(自動採番)、主キー|
+|name|VARCHAR(50)|NOT NULL, INDEX|
+|created_at|TIMESTAMP|NOT NULL|
+|updated_at|TIMESTAMP|NOT nULL|
+
+#### 3.1.5.2 著者詳細テーブルのレイアウト
+|名前|型|制約など|
+|:---|:---|:---|
+|author_id|BIGINT UNSIGNED|NOT NULL, FOREIGN KEY(authors.id), 主キー|
+|email|VACHAR(100)|UNIQUE|
+|address|VACHAR(100)||
+|created_at|TIMESTAMP|NOT NULL|
+|updated_at|TIMESTAMP|NOT NULL|
+
+#### 3.1.5.3 著者書籍テーブルのレイアウト
+|名前|型|制約など|
+|:---|:---|:---|
+|book_id|BIGINT UNSIGNED|NOT NULL, FOREIGN KEY(books.id), 複合主キー|
+|author_id|BIGINT UNSIGNED|NOT NULL, FOREIGN KEY(authors.id), 複合主キー|
+|created_at|TIMESTAMP|NOT NULL|
+|updated_at|TIMESTAMP|NOT nULL|
