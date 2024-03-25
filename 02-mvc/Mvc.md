@@ -25,5 +25,6 @@
   - [indexアクションのルーティング設定](https://github.com/iruma-tea/laravel-base/blob/main/routes/web.php#L21)
 
 ## 2.5 ビューの生成
-- TBD
+- MessageController#indexのビュー作成
+  - [message/index.blade.php](https://github.com/iruma-tea/laravel-base/blob/main/resources/views/message/index.blade.php)
 
