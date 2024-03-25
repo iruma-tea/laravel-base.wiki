@@ -14,7 +14,11 @@
   - `php artisan make:model Message`
 
 ## 2.3 コントローラの作成
-- TBD
+- コントローラの作成
+  - php artisan make:controller MessageController
+- コントローラの編集
+  - MessageControllerに以下のアクションを追加
+    - [indexアクションの実装](https://github.com/iruma-tea/laravel-base/blob/main/app/Http/Controllers/MessageController.php#L12)
 
 ## 2.4 ルーティングの設定
 - TBD
