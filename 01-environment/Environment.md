@@ -1,9 +1,9 @@
-# 開発環境の構築
+# 1.開発環境の構築
 
-## Laravel 10.xのインストール
+## 1.1 Laravel 10.xのインストール
 `composer create-project "laravel/laravel:^10.0" laravel-base`
 
-## MariaDB(mysql)の準備
+## 1.2 MariaDB(mysql)の準備
 
 - データベースの作成
   - `CREATE DATABASE laravel_base CHARACTER SET utf8;` 
