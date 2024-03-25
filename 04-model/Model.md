@@ -49,8 +49,22 @@ Laravelにはデータベースのレコードをまとめて登録する機能�
      1. `php artisan make:seeder CategoryTableSeeder`
      2. CategoryTableSeederはシーダーファイル名。シーダーファイルはdatabase/seedersフォルダに格納される。
      3. **run** メソッドにレコードを登録する処理を追加する
-  2. シーターファイルを実行対象にする
+  2. シーダーファイルを実行対象にする
      1. database/sedders/DatabaseSeeder.phpで作成したシーダーファイルをシーディングの対象になるように追記する
      2. `$this->call(CategoriesTableSeeder::class);`
   3. シーディングを実行する 
      1. `php artisan db:seed`
+
+## 4.5. ファクトリによるデータ作成
+**ファクトリ** という機能を使うと、テストデータやダミーデータなどを簡単に作成できる。
+著者情報(Authors)ファクトリを作成する
+
+- `php artisan make:factory AuthorFactory`
+  - `'name' => fake()->name(), // ランダムに人名を生成`
+- シーダーファイルの作成
+  - `php artisan make:seeder AuthorsTableSeeder`
+  - `Author::factory(5)->create();`
+- ファイルを実行対象にする
+  - `$this->call(AuthorsTableSeeder::class);`
+- シーディングを実行する
+  - `php artisan db:seed --class=AuthorsTableSeeder`
