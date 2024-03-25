@@ -68,3 +68,59 @@ Laravelにはデータベースのレコードをまとめて登録する機能�
   - `$this->call(AuthorsTableSeeder::class);`
 - シーディングを実行する
   - `php artisan db:seed --class=AuthorsTableSeeder`
+
+
+### 4.5.1. Fakerでよく使用されるメソッド(住所)
+|メソッド|生成データ|
+|:---|:---|
+|fake()->country()|国|
+|fake()->postcode()|郵便番号|
+|fake()->postcode1()|郵便番号上桁(3桁)|
+|fake()->postcode2()|郵便番号下桁(4桁)|
+|fake()->address()|住所|
+|fake()->prefecture()|都道府県|
+|fake()->ward()|区|
+|fake()->city()|市|
+|fake()->streetName()|町|
+|fake()->areaNumber()|番地|
+|fake()->secondaryAddress()|建物名など|
+|fake()->streetAddress()|町以降|
+|fake()->company()|会社名|
+|fake()->phoneNumber()|電話番号|
+
+### 4.5.2. Fakerでよく使用されるメソッド(ユーザー)
+|メソッド|生成データ|
+|:---|:---|
+|fake()->name()|名前|
+|fake()->lastName()|姓|
+|fake()->firstName()|名|
+|fake()->lastKanaName()|姓(カナ)|
+|fake()->firstKanaName()|名(カナ)|
+|fake()->safeEmail()|安全なメールアドレス(exampleドメイン)|
+
+### 4.5.3. Fakerでよく使用されるメソッド(日付)
+|メソッド|生成データ|
+|:---|:---|
+|fake()->year()|年(1970年以降)|
+|fake()->month()|月|
+|fake()->dayOfMonth()|日|
+|fake()->time()|時：分：秒|
+|fake()->date()|年・月・日|
+|fake()->dateTime()|年・月・日 時：分：秒|
+
+### 4.5.4. Fakerでよく使用されるメソッド(文章)
+|メソッド|生成データ|
+|:---|:---|
+|fake()->word()|単語|
+|fake()->realText()|10～200文字の文章|
+|fake()->realText(50)|10～50文字の文章|
+|fake()->paragraph()|複数の文章|
+|fake()->paragraph(3, true)|3文の間に改行を挟む文章|
+
+
+### 4.5.5. Fakerでよく使用されるメソッド(数値)
+|メソッド|生成データ|
+|:---|:---|
+|fake()->randomDigit()|0～9のランダムな変数|
+|fake()->numberBetween(0, 9)|0～9のランダムな変数|
+|fake()->randomFloat(1, 0, 9)|少数1桁の0～9のランダムな実数|
