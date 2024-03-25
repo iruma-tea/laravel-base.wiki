@@ -49,6 +49,7 @@ Laravelにはデータベースのレコードをまとめて登録する機能�
      1. `php artisan make:seeder CategoryTableSeeder`
      2. CategoryTableSeederはシーダーファイル名。シーダーファイルはdatabase/seedersフォルダに格納される。
      3. **run** メソッドにレコードを登録する処理を追加する
+     4. 中間テーブルにレコードを追加する場合は「**attach**」メソッドを利用する
   2. シーダーファイルを実行対象にする
      1. database/sedders/DatabaseSeeder.phpで作成したシーダーファイルをシーディングの対象になるように追記する
      2. `$this->call(CategoriesTableSeeder::class);`
