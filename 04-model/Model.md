@@ -140,7 +140,7 @@ Many to Manyの関係は、以下となる。
 - Aテーブルのレコード1件に対してBテーブルのレコードが複数件紐づく。
 - Bテーブルのレコード1件に対してAテーブルのレコードが複数件紐づく。
 
-![Many to Many]()
+![Many to Many](https://github.com/iruma-tea/laravel-base/wiki/assets/04-model/many_to_many.svg)
 
 
 ### 4.6.3. 一対一(One to One)
