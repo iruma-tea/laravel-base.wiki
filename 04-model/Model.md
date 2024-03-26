@@ -126,4 +126,11 @@ Laravelにはデータベースのレコードをまとめて登録する機能�
 |fake()->numberBetween(0, 9)|0～9のランダムな変数|
 |fake()->randomFloat(1, 0, 9)|少数1桁の0～9のランダムな実数|
 
-![図](https://github.com/iruma-tea/laravel-base/wiki/assets/04-model/one_to_many.svg)  
+## 4.6. リレーション
+
+### 4.6.1. 一対多(One to Many)
+One to Manyの関係は、以下となる。  
+- Aテーブルのレコード1件に対して、Bテーブルのレコードが複数件紐づく。
+- Bテーブルのレコード1件に対して、Aテーブルのレコードが1件のみ紐づく。
+
+![One to Many](https://github.com/iruma-tea/laravel-base/wiki/assets/04-model/one_to_many.svg)  
