@@ -125,3 +125,5 @@ Laravelにはデータベースのレコードをまとめて登録する機能�
 |fake()->randomDigit()|0～9のランダムな変数|
 |fake()->numberBetween(0, 9)|0～9のランダムな変数|
 |fake()->randomFloat(1, 0, 9)|少数1桁の0～9のランダムな実数|
+
+![図](https://github.com/iruma-tea/laravel-base/wiki/assets/04-model/one_to_many.svg)  
