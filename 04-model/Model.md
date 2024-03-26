@@ -150,3 +150,65 @@ One to Oneの関係は、以下となる。
 - Bテーブルのレコード1件に対してAテーブルのレコードが1件のみ紐づく。
 
 ![One to One](https://github.com/iruma-tea/laravel-base/wiki/assets/04-model/one_to_one.svg)
+
+## 4.7 N+1問題
+ORMapperを利用している際に発生する**N+1問題**があります。**N+1問題**は、不必要に何度もSQLを発行してしまう問題です。  
+
+### 4.7.1 モデルの裏側で発行したSQLのログの取得
+- DB::enableQueryLog(); を実行することで、モデルの裏側で発行したSQLのログを取得することができる。
+- DB::getQueryLog();　「DB::enableQueryLog()」実行後に当コマンドでSQLログを表示することができる。
+
+### 4.7.2 Eager Loading
+**N+1問題**を解決するには**Eager Loading**を使用する。**Eager Loading**とは、親情報を取得する時点で、  
+子情報を取得する方法です。  
+
+- **Eager Loading**するには、**with**メソッドを利用する。
+  - `Author::with('detail')->get();`
+  - `Book::with(['authors', 'category'])->get();`
+  - `Book::with('authors.detail')->get();`
+
+## 4.8. 複雑なSQL
+
+### 4.8.1. AND条件
+whereメソッドを複数チェーンさせた場合は、AND条件を付与していくことになる
+
+- titleが'p'から始まる、かつ、titleが'g'で終わるレコードを検索
+  - `Category::where('title', 'like', 'p%')->where('title', 'like', '%g')->get();`
+
+### 4.8.2. OR条件
+OR条件を付与したい場合は、**orWhere**メソッドを利用する。
+
+- priceが3600以上、または、priceが3100以下のレコードを検索
+  - `Book::where('price', '>=', 3600)->orWhere('price', '<=', 3100)->get();`
+
+### 4.8.3. 範囲条件
+範囲条件を付与するには、**whereBetween**メソッド、**whereNotBetween**メソッドを利用する  
+
+- priceが3100以上、かつ、4000以下のレコードの検索
+  - `Book::whereBetween('price',[3100, 4000])->get();`
+- priceが3100より小さい、または、4000より大きいレコードの検索
+  - `Book::whereNotBetween('price', [3100, 4000])->get();`
+
+### 4.8.4. IN条件
+IN条件を付与するには、**whereIn**メソッド、**whereNotIn**メソッドを利用する  
+
+- IDが1、または、3のレコードを検索
+  - `Book::whereIn('id', [1, 3])->get();`
+- IDが1でない、かつ、3でもないレコードを検索
+  - `Book::whereNotIn('id', [1, 3])->get();`
+
+### 4.8.5. NULL条件
+NULL条件を付与するには**whereNull**メソッド、**whereNotNull**メソッドを利用する  
+
+- emailがNullであるレコードを検索
+  - `AuthorDetail::whereNull('email')->get();`
+- emailがNullでないレコードを検索
+  - `AuthorDetail::whereNotNull('email')->get();`
+
+### 4.8.6. 存在チェック
+レコードの存在チェックを行うさいには、**exists**メソッド、**doesntExist**メソッドを使用する  
+
+- priceが4000より大きいレコードが存在するか
+  - `Book::where('price', '>', 4000)->exists();`
+- priceが4000より大きいレコードが存在しないか
+  - `Book::where('price', '>', 4000)->doesntExist();`
