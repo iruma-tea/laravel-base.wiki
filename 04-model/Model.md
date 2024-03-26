@@ -212,3 +212,112 @@ NULL条件を付与するには**whereNull**メソッド、**whereNotNull**メ�
   - `Book::where('price', '>', 4000)->exists();`
 - priceが4000より大きいレコードが存在しないか
   - `Book::where('price', '>', 4000)->doesntExist();`
+
+
+### 4.8.7. 並び替え
+取得結果を昇順で取得するには、**orderBy**メソッド、降順で取得するさいには、**orderByDesc**メソッドを使用する  
+
+- priceが3500以上のレコードをpriceの昇順で検索
+  - `Book::where('price', '>=', 3500)->orderBy('price')->get();`
+- priceが3500以上のレコードをpriceの降順で検索
+  - `Book::where('price', '>=', 3500)->orderByDesc('price')->get();`
+
+### 4.8.8. 列指定
+**select**メソッドを使用することで、取得する列を絞り込むことができる。  
+
+- タイトル列、価格列のみ指定して取得する
+  - `Book::select('title', 'price')->where('price', '>', 3000)->get();`
+- getメソッドに列名を指定しても取得できる
+  - `Book::where('price', '>', 3000)->get('title', 'price');`
+
+### 4.8.9. 集約関数
+集約関数もBuilderクラスのメソッドとして定義されている  
+
+
+|メソッド|説明|
+|:---|:---|
+|count|レコードの件数を計算する|
+|max|指定した列の最大値を計算する|
+|min|指定した列の最小値を計算する|
+|avg|指定した列の平均値を計算する|
+|sum|指定した列の最大値を計算する|
+
+
+- 件数を取得する
+  - `Book::where('id', '>', 1)->count();`
+- priceの最大値を計算する
+  - `Book::where('id', '>', 1)->max('price');`
+- priceの最小値を計算する
+  - `Book::where('id', '>', 1)->min('price');`
+- priceの平均値を計算する
+  - `Book::where('id', '>', 1)->avg('price');`
+- price列の合計値を計算する
+  - `Book::where('id', '>', 1)->sum('price');`
+
+
+### 4.8.10. RawSQL
+Raw系のメソッドを使用することで、より自由にSQLを生成することができる。  
+
+|メソッド|説明|
+|:---|:---|
+|selectRaw|SELECT句を生のSQLで指定する|
+|whereRaw、orWhereRaw|WHERE句を生のSQLで指定する|
+|orderByRaw|ORDER BY句を生のSQLで指定する|
+|groupByRaw|GROUP BY句を生のSQLで指定する|
+|havingRaw、orHavingRaw|HAVING句を生のSQLで指定する|
+
+
+- IDが1または2のレコードをpriceの降順で検索
+  - `Book::selectRaw('title, price')->whereRaw('id in(1, 2)')->orderByRaw('price desc')->get();`
+- カテゴリIDごとにpriceの合計値を計算
+  - `Book::selectRaw('category_id, sum(price)')->groupBy('category_id')->get();`
+- カテゴリIDごとにpriceの合計値を計算後、合計値が12000以上のレコードを検索
+  - `Book::selectRaw('category_id, sum(price) as sum')->groupBy('category_id')->having('sum', '>', '12000')->get();`
+- 内部結合でカテゴリと書籍のタイトルを検索する
+  - `Category::select('categories.title as category_title', 'books.title as book_title')->join('books', 'categories.id', '=', 'books.category_id')->get();`
+- 外部結合でカテゴリと書籍のタイトルを検索する
+  - `Category::select('categories.title as category_title', 'books.title as book_title')->leftJoin('books', 'categories.id', '=', 'books.category_id')->get();`
+- 結合条件が複数になる場合
+  - `Category::select('categories.title as category_title', 'books.title as book_title')->leftJoin('books', function($join){$join->on('categories.id', '=', 'books.category_id')->where('books.price', '>', 3000)->where('books.price', '<', 6000);})->get();`
+
+
+### 4.8.11. クエリビルダー
+便利なEloquentであるが、以下の弱点もある  
+
+- 実際に実行されるSQLが見えにくく、SQLのカスタマイズが難しい
+- 結果をオブジェクトに詰め込むため、件数が増えると遅くなる
+- 結合するモデルとテーブルの関係性が崩れる
+
+- クエリビルダーを使用した例  
+`use \Illuminate\Support\Facades\DB;`  
+`DB::table('authors')->selectRaw('count(books.id), authors.name')->`  
+`join('author_book', 'authors.id', '=', 'author_book.author_id')->`  
+`join('books', 'author_book.book_id', '=', 'books.id')->`  
+`join('categories', 'books.category_id', '=', 'categories.id')->`  
+`where('categories.title', '=', 'programming')->groupBy('authors.name')->get();`
+
+
+## 4.9. トランザクション
+Laravelでトランザクションを扱うには、DBファサードの**transaction**を使う。
+
+- DBファサードの**transaction**を使用した例
+  - ロールバックの例  
+  `use \Illuminate\Support\Facades\DB;`  
+  `use App\Models\Category;`  
+  `DB::transaction(function() {`  
+  `Category::create(['title' => 'science']);`  
+  `throw new Exception();`  
+  `});`  
+  - コミットの例  
+  `use \Illuminate\Support\Facades\DB;`  
+  `use App\Models\Category;`  
+  `DB::transaction(function() {`  
+  `Category::create(['title' => 'science']);`  
+  `});`  
+
+手動でトランザクション」を操作するメソッド  
+|メソッド|説明|
+|:---|:---|
+|DB:beginTransaction()|トランザクションを開始する|
+|DB:rollback()|ロールバックする|
+|DB:commit()|コミットする|
