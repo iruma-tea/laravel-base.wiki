@@ -98,3 +98,16 @@ HTTP通信はリクエストから始まり、レスポンスで終わります�
 Laravelではビューを**resources/views**フォルダ内に保存する。  
 resources/views/admin/book フォルダに create.blade.phpを作成する。
 
+- よく使われるリクエストオブジェクトから取得できる情報  
+
+|取得方法|説明|
+|:---|:---|
+|$request->path()|リクエストのパスを取得する('http://localhost/admin/book/create'なら'admin/book/create'を取得)|
+|$request->url()|リクエストの完全なURLを取得する|
+|$request->host()|リクエストのホストを取得する|
+|$request->method()|リクエストのメソッドを文字列で取得する|
+|$request->header('header')|ヘッダー内のキー名が'header'の値を取得する|
+|$request->file('file')|パラメータをファイルとして取得する|
+|$request->cookie('key')|Cookieの情報を取得する|
+|$request->session()->cookie('key')|Sessionの情報を取得する|
+
