@@ -64,13 +64,17 @@
 |$table->string('name', 10)->nullable()->change()|name列のサイズを10に変更後、NULLの登録を許容する|
 
 ### 3.1.4 マイグレートとロールバック
+マイグレーションの実行コマンドの一覧  
 
-- マイグレートしてデータベースに定義を反映する
-  - `php artisan migrate`  
-- マイグレートのロールバック
-  - `php artisan migrate:rollback`
-- 全てのマイグレートをロールバック
-  - `php artisan migrate:reset`
+|コマンド|内容|
+|:---|:---|
+|php artisan migrate|マイグレーションを実行する|
+|php artisan migrate:rollback|最後に実行したマイグレーションをロールバック|
+|php artisan migrate:rollback --step=5|過去5回分のマイグレーションをロールバック|
+|php artisan migrate:reset|すべてのマイグレーションをロールバック|
+|php artisan migrate:refresh|すべてのマイグレーションをロールバックした上で、再度マイグレーションを実行|
+|php artisan migrate:refresh --seed|すべてのマイグレーションをロールバックした上で、再度マイグレーションを実行(シードを投入)|
+
 
 ### 3.1.5 テーブル仕様変更
 - 書籍テーブルの著者列を削除する
