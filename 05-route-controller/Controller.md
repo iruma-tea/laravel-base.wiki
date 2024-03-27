@@ -18,3 +18,65 @@
 ### 5.2.1. 現在のルーティングの確認
 現在のルーティングの設定は以下のコマンドで確認できる。  
 `php artisan route:list`
+
+### 5.2.2. ルーティングで利用可能なファサード  
+
+|ファサード|説明|
+|:---|:---|
+|Route::get($uri, $callback);|送信先が$uriであるGETリクエストの処理を決定する|
+|Route::post($uri, $callback);|送信先が$uriであるPOSTリクエストの処理を決定する|
+|Route::put($uri, $callback);|送信先が$uriであるPUTリクエストの処理を決定する|
+|Route::patch($uri, $callback);|送信先が$uriであるPATCHリクエストの処理を決定する|
+|Route::delete($uri, $callback);|送信先が$uriであるDELETEリクエストの処理を決定する|
+|Route::options($uri, $callback);|送信先が$uriであるOPTIONSリクエストの処理を決定する|
+|Route::redirect($uri1, $uri2);|送信先が$uri1であるリクエストを$uri2にリダイレクトする|
+
+$callbackには処理を担当するメソッドまたは関数を指定する。  
+[BookController::class, 'show']
+
+
+### 5.2.3. ルートパラメータの制約
+URLのルートパラメータのidには整数が代入されることが前提であるが、  
+パラメータはクライアント側が入力するので、文字列で指定されることが考えられる  
+**whereNumber**メソッドを使うことでパラメータは整数のみという制限をかけることができる  
+`Route::get('admin/books/{id}', [BookController::class, 'show'])->whereNumber('id');`  
+
+制限をかけるメソッドは他に以下のようなものがある  
+
+
+|メソッド|説明|
+|:---|:---|
+|whereNumber('id')|ルートパラメータidに数値のみを許可する|
+|whereAlpha('id')|ルートパラメータidにアルファベットのみ許可する|
+|whereAlpahNumeric('id')|ルートパラメータidに数値かアルファベットのみを許可する|
+|whereIn('type', ['pc', 'phone'])|ルートパラメータtypeに'pc'か'phone'のみを許可する|
+|where('id', $reg)|ルートパラメータidに$regの正規表現に従う値のみ許可する|
+
+
+### 5.2.4. 名前付きルート
+ルーティングの設定には名前を付けること可能  
+
+- `Route::get('admin/books', [BookController::class, 'index'])->name('book.index');`  
+- `Route::get('admin/books/{id}', [BookController::class, 'show'])->whereNumber('id')->('book.show');`
+
+書籍一覧のルーティング設定に**'book.index'**という名前を付けました。  
+名前をつけておくと、リンク先やリダイレクト先等を指定するさいに次のように名前で指定できるようになる。  
+
+- `<a href="{{ route('book.index') }}">書籍一覧</a>`  
+
+### 5.2.5. グループ化
+同じ指定のルーティング設定はグループ化することで、効率的に管理することができるようになる。  
+例えば、書籍関連のURLはすべて頭にadmin/booksがついている。そのため、**group**メソッド、**prefix**メソッドを使って  
+まとめて指定することができる。
+
+- prefix('admin/books')でグループのURLを指定する  
+`Route::prefix('admin/books')->group(function () {`  
+`    Route::get('', [BookController::class, 'index'])->name('book.index');`  
+`    Route::get('{id}', [BookController::class, 'show'])->whereNumber('id')->name('book.show');`  
+`});`   
+- コントローラや名前付けを共通化  
+`Route::prefix('admin/books')->name('book.')->controller(BookController::class)->group(function () {`  
+`    Route::get('', 'index')->name('index');`  
+`    Route::get('{id}', 'show')->whereNumber('id')->name('show');`  
+`});`  
+
