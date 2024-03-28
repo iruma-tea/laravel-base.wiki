@@ -111,3 +111,43 @@ resources/views/admin/book フォルダに create.blade.phpを作成する。
 |$request->cookie('key')|Cookieの情報を取得する|
 |$request->session()->cookie('key')|Sessionの情報を取得する|
 
+
+## 5.4. バリデーション
+リクエストはクライアントが生成するもの。言い換えれば必ずしも欲しい値がくるとは限らない。  
+そのため、リクエストの内容はチェックが必要となる。  
+リクエストのチェックのことを**バリデーション**と言う。  
+Laravelにはバリデーションの方法がいくつかあるが、そのうちの**FormRequest**クラスを定義する方法を記載する。  
+
+### 5.4.1. FormRequestクラス
+FormRquestクラスを作成するには以下のコマンドを実行する  
+
+- `php artisan make:request BookPostRequest`  
+BookPostRequestはクラス名。App/Http/Requestsフォルダに作成される。  
+作成されたファイルには**authorize、rules**メソッドの2つが自動生成される。  
+
+  - authorizeメソッドとは
+    - ログイン中のユーザーが対象のレコードの更新権限を持っているかどうかなどを確認するメソッド。認証機能は未実装なので、固定値でtrueを返すようにする。
+  - rulesメソッドとは  
+    - パラメータの内容に不正がないかを確認するメソッド。rulesメソッドは、バリデーションルールを設定した連想配列を返すようにする。
+    - 連想配列にはキーに内容を確認したいパラメータ名前、値にバリデーションルールを記載する。
+
+バリデーションルールに使用できる属性は以下のようなものがある。  
+
+
+|ルール|内容|
+|:---|:---|
+|required|入力されていること|
+|exists:categories,id|カテゴリテーブルに存在するIDであること|
+|unique:books|書籍テーブルのタイトルに存在しない値であること|
+|max:100(文字列)|100文字以下であること|
+|max:100(数値)|100以下であること|
+|min:1(数値)|1以上であること|
+|min:1(文字列)|1文字以上であること|
+|numeric|数値であること|
+|email|メールアドレスのフォーマットであること|
+|date|日付のフォーマットであること|
+|boolean|真偽値のフォーマットであること(1、0、true、false)|
+|array|配列であること|
+|nullable|nullを許容する|
+
+`public function store(Request $request): Book`  ⇒ `public function store(BookPostRequest $request): Book` に変更する。
