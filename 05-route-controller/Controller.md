@@ -150,4 +150,23 @@ BookPostRequestはクラス名。App/Http/Requestsフォルダに作成される
 |array|配列であること|
 |nullable|nullを許容する|
 
-`public function store(Request $request): Book`  ⇒ `public function store(BookPostRequest $request): Book` に変更する。
+FormRequestクラスの利用(バリデーションの利用)  
+- BookController#storeアクションのRequest引数を以下のように変更する
+  - `public function store(Request $request): Book`  ⇒ `public function store(BookPostRequest $request): Book` に変更する。
+- create.blade.phpにエラーメッセージを表示するよう実装する
+  - バリデーションエラーの情報は **$errors** に代入されている。**any**メソッドでエラーの有無を確認する。
+  - エラー情報(コレクション)は **$errors->all()**で取得できる。
+
+### 5.4.2. バリデーションメッセージの日本語化
+バリデーションのエラーメッセージは**lang/en/validation.php**で管理されている。  
+Laravel10から**lang**フォルダがデフォルトでは作成されなくなったので、次のコマンドで作成する　　
+
+- 作成コマンド
+  - `php artisan lang:publish`  
+  lang/en/validation.phpを含む、いくつかのファイルが生成される
+- 日本語のメッセージを利用したい場合、lang/ja/validation.phpを作成する。(英語版をコピーして作成する)
+- 言語の地域を日本語に設定する
+  - config/app.phpを編集する
+    - `'locale' => 'en'　⇒ 'locale' => 'ja'`
+  
+
