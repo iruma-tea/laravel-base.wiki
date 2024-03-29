@@ -321,3 +321,10 @@ Laravelでトランザクションを扱うには、DBファサードの**transa
 |DB:beginTransaction()|トランザクションを開始する|
 |DB:rollback()|ロールバックする|
 |DB:commit()|コミットする|
+
+
+## 4.10. syncメソッド
+**sync**メソッドは、紐づく情報をすべて削除してから、引数に指定されている値で、  
+新しく関連付けする。  
+
+`$book->authors()->sync($request->author_ids);`
