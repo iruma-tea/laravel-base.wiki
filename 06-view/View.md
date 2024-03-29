@@ -96,3 +96,11 @@ ErrorMessagesはコンポーネント名です。、クラスコンポーネン�
 そのようなときは、ヘッダーとフッターの間にスロットを挿入してコンポーネントを作成する。  
 
 - `php artisan make:component layouts/BookManager --view`
+
+### 6.2.4. アトリビュート
+**$attributes**を使用すると、属性そのものをコンポーネント側で受け取ることができる。　　
+コンポーネントの **{{attributes}}** で、**<x-alert>**タグに指定された属性を取得することが可能。  
+**$attributes**は**class**属性以外にも、コンポーネントタグに記述されたすべての属性の情報を持ちます。  
+特定の属性情報だけほしい場合は、**$attributes->get('属性名')**で取得することが可能。  
+
+`<div class="{{$attributes->get('class')}}"></div>`
