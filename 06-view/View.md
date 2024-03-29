@@ -90,3 +90,9 @@ ErrorMessagesはコンポーネント名です。、クラスコンポーネン�
 
 - `php artisan make:component Alert --view`
 
+### 6.2.4. レイアウトコンポーネント
+スロットの仕組みを使うことで、ページ全体のレイアウトを共通化することもできる。  
+例えば、書籍一覧、書籍登録画面で共通のヘッダーとフッターを表示させたいとする。　　
+そのようなときは、ヘッダーとフッターの間にスロットを挿入してコンポーネントを作成する。  
+
+- `php artisan make:component layouts/BookManager --view`
