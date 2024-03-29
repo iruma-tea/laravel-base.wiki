@@ -67,3 +67,18 @@ Laravelのコンポーネントには、**クラスコンポーネント**と**�
 コンポーネントを作成するには、以下のコマンドを実行する
 
 -  `php artisan make:component ErrorMessages`
+  
+ErrorMessagesはコンポーネント名です。、クラスコンポーネントは、クラスとビューの2つ1組で生成される。  
+
+- resources/views/components/error-messages.blade.php
+- app/View/Components/ErrorMessages.php
+  
+作成したコンポーネントを画面に埋め込むには、頭に**x-**を付けたコンポーネント名をタグとして記述する。  
+また、タグには「:属性名="$value"」と記述することで、コンポーネントのコンストラクタに$valueを渡すことができる。
+
+
+### 6.2.2. 匿名コンポーネント
+**匿名コンポーネント**はクラスの実装を省略したコンポーネントです。   
+より簡単にコンポーネントを作成できる。コマンドに **--view** オプションを付与することで作成が可能  
+
+- `php artisan make:component BookTable --view`
