@@ -328,3 +328,7 @@ Laravelでトランザクションを扱うには、DBファサードの**transa
 新しく関連付けする。  
 
 `$book->authors()->sync($request->author_ids);`
+
+## 4.11. detachメソッド
+**detach**メソッドを使用して関連テーブルの削除を実施する。  
+外部キー制約に反さないように子テーブルから削除する。  
