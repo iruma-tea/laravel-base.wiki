@@ -82,3 +82,11 @@ ErrorMessagesはコンポーネント名です。、クラスコンポーネン�
 より簡単にコンポーネントを作成できる。コマンドに **--view** オプションを付与することで作成が可能  
 
 - `php artisan make:component BookTable --view`
+
+
+### 6.2.3. スロット
+**:属性値="value"**を使用していましたが、コンポーネントタグの子要素を渡すこともできる。  
+エラーメッセージや完了メッセージに色付きの枠を付ける**Alert**コンポーネントを作成する。  
+
+- `php artisan make:component Alert --view`
+
