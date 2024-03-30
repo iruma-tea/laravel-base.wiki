@@ -13,3 +13,5 @@ Laravel Breezeをインストールすると、**routes/web.php**の内容が上
     - ![screen01](https://github.com/iruma-tea/laravel-base/wiki/assets/07-breeze/screen01.png)
     - ![screen02](https://github.com/iruma-tea/laravel-base/wiki/assets/07-breeze/screen02.png)
     - ![screen03](https://github.com/iruma-tea/laravel-base/wiki/assets/07-breeze/screen03.png)
+  - 機能確認
+    - http://localhost:8000/register
