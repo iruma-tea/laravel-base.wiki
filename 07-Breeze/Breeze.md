@@ -224,3 +224,56 @@ routes/web.phpを確認する。
       - MAIL_FROM_NAME="laravel便り"  // メール送信元名
     - Gmail送信/受信の確認
       - ![Gmail受信](https://github.com/iruma-tea/laravel-base/wiki/assets/07-breeze/mail01.png)
+
+
+## 7.3. 認証処理を自作する
+1. ガードとプロバイダで、認証方式とモデル(テーブル)を指定する。
+2. authミドルウェアで、認証が必要なリクエストを保護する。
+3. guestミドルウェアで、認証が不要なリクエストを保護する。
+4. Authクラスを使用して、ログインなどの認証に関する処理を実装する。
+
+Laravelに最初から用意されているユーザーとは別のユーザー(管理者)を追加し書籍関連の  
+処理は管理ユーザーのみが閲覧、操作できるようにする。  
+
+### 7.3.1. 作成手順  
+1. ガードとプロバイダの設定
+   1. 新しく管理ユーザー(Admin)用のガードとプロバイダを用意する。 
+   2. 既存のユーザーテーブルとは分けて管理したいため、ガードとプロバイダを追加する。
+      1. ガードの追加  
+    `'guards' => [`  
+    `    'web' => [`  
+    `        'driver' => 'session',`  
+    `        'provider' => 'users',`  
+    `    ],`  
+    `    'admin' => [`  
+    `        'driver' => 'session',`  
+    `        'provider' => 'admins',`  
+    `    ],`  
+    `],`  
+
+      2. プロバイダの追加  
+    ` 'providers' => [`  
+    `    'users' => [`  
+    `        'driver' => 'eloquent',`  
+    `        'model' => App\Models\User::class,`  
+    `    ],`  
+    `    'admins' => [`  
+    `        'driver' => 'eloquent',`  
+    `        'model' => App\Models\Admin::class,`  
+    `    ],`  
+    ` ],`  
+
+2. モデルの作成とマイグレーション
+   1. 管理ユーザーとしてApp\Models\Adminを参照するように指定しました。指定したモデルがはまだ存在しない為、以下のコマンドで新規に作成する。  
+      1. `php artisan make:model Admin -m`
+         1. -mオプションはマイグレーションファイルも作成される。
+      2. マイグレーションファイルの編集
+         1. 以下の項目を追加する  
+            `$table->string('name');`  
+            `$table->string('login_id')->unique();`  
+            `$table->string('password');`  
+         2. マイグレーションの実行
+            1. `php artisan migrate`  
+3. ビューとコントローラーの作成
+4. ミドルウェアの設定
+
