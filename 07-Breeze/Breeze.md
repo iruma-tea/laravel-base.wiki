@@ -213,11 +213,14 @@ routes/web.phpを確認する。
 
 - 「.env」にメール送信設定
   - [Gmailを利用したLaravelのメール送信設定](https://qiita.com/hiro5963/items/df062ab19e8ceba4573f)
-    - MAIL_MAILER=smtp
-    - MAIL_HOST=smtp.gmail.com
-    - MAIL_PORT=587
-    - MAIL_USERNAME=xxxx@gmail.com // gmailのアドレス
-    - MAIL_PASSWORD=xxxxxxxx  // アプリパスワード
-    - MAIL_ENCRYPTION=        // 何も設定しない
-    - MAIL_FROM_ADDRESS=xxxx@gmail.com // MAIL_USERNAMEと同じ
-    - MAIL_FROM_NAME=laravel便り  // メール送信元名
+    - Gmailの設定内容
+      - MAIL_MAILER=smtp
+      - MAIL_HOST=smtp.gmail.com
+      - MAIL_PORT=587
+      - MAIL_USERNAME=xxxx@gmail.com // gmailのアドレス
+      - MAIL_PASSWORD=xxxxxxxx  // アプリパスワード
+      - MAIL_ENCRYPTION=        // 何も設定しない
+      - MAIL_FROM_ADDRESS=xxxx@gmail.com // MAIL_USERNAMEと同じ
+      - MAIL_FROM_NAME="laravel便り"  // メール送信元名
+    - Gmail送信/受信の確認
+      - ![Gmail受信](https://github.com/iruma-tea/laravel-base/wiki/assets/07-breeze/mail01.png)
