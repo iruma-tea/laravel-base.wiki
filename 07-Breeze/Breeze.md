@@ -210,3 +210,14 @@ routes/web.phpを確認する。
 認証処理の実装の前に、ユーザー登録時のメール確認について、  
 初期設定ではユーザー登録時、メールアドレスの確認メールは送信されない。  
 送信されるようにするには、Userモデルに「**MustVerifyEmail**」を実装する。  
+
+- 「.env」にメール送信設定
+  - [Gmailを利用したLaravelのメール送信設定](https://qiita.com/hiro5963/items/df062ab19e8ceba4573f)
+    - MAIL_MAILER=smtp
+    - MAIL_HOST=smtp.gmail.com
+    - MAIL_PORT=587
+    - MAIL_USERNAME=xxxx@gmail.com // gmailのアドレス
+    - MAIL_PASSWORD=xxxxxxxx  // アプリパスワード
+    - MAIL_ENCRYPTION=        // 何も設定しない
+    - MAIL_FROM_ADDRESS=xxxx@gmail.com // MAIL_USERNAMEと同じ
+    - MAIL_FROM_NAME=laravel便り  // メール送信元名
