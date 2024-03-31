@@ -274,6 +274,15 @@ Laravelに最初から用意されているユーザーとは別のユーザー(
             `$table->string('password');`  
       3. マイグレーションの実行
          1. `php artisan migrate`  
+      4. Adminモデルの変更
+         1. 認証に使用するモデルはAuthenticatable(Illuminate\Foundation\Auth\User)を継承する
+         2. パスワードは$hiddenに設定する。
+      5. 管理者(Admin)のファクトリを作成
+         1. php artisan make:factory Admin
+      6. 管理者(Admin)のシーダーファイルを作成する
+         1. php artisan make:seeder AdminsTableSeeder
+      7. シーダーを実行する
+         1. php artisan db:seed --class=AdminsTableSeeder
 3. ビューとコントローラーの作成
 4. ミドルウェアの設定
 
