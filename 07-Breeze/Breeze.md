@@ -272,8 +272,8 @@ Laravelに最初から用意されているユーザーとは別のユーザー(
             `$table->string('name');`  
             `$table->string('login_id')->unique();`  
             `$table->string('password');`  
-         2. マイグレーションの実行
-            1. `php artisan migrate`  
+      3. マイグレーションの実行
+         1. `php artisan migrate`  
 3. ビューとコントローラーの作成
 4. ミドルウェアの設定
 
