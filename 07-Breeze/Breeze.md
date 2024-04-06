@@ -284,5 +284,11 @@ Laravelに最初から用意されているユーザーとは別のユーザー(
       7. シーダーを実行する
          1. php artisan db:seed --class=AdminsTableSeeder
 3. ビューとコントローラーの作成
+   1. ログイン画面の作成
+      1. resources/auth/adminフォルダにlogin.blade.phpを作成する
+   2. 認証処理を実装する。Laravel Breezeにならって、リクエストオブジェクト内で認証処理を実装する。
+      1. `php artisan make:request Auth/Admin/LoginRequest`
+   3. 管理者ユーザー用のコントローラを作成する
+      1. `php artisan make:controller Auth/Admin/AuthenticatedSessionController`
 4. ミドルウェアの設定
 
