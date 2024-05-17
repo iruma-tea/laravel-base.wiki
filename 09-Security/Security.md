@@ -29,4 +29,23 @@ BookPolicyはポリシー名。ポリシー名は好きな名前を付けるこ�
 
 ### 9.2.1.2. ミドルウェアによるポリシーの適用
 **can**ミドルウェアを指定することで、ポリシーによる制約をコントローラーの外に出すことができる。  
-**can**ミドルウェアは**can**メソッドで指定する。第一引数はポリシーのメソッド名, 第二引数はパラメータで受け取っているbookを指定する。
+**can**ミドルウェアは**can**メソッドで指定する。第一引数はポリシーのメソッド名, 第二引数はパラメータで受け取っているbookを指定する。   
+
+### 9.2.1.3. authorizeResourceによるポリシーの適用
+```
+public function __construct()
+{
+    $this->authorizeResource(Book::class, 'book')
+}
+```
+**authorizeResouce**メソッドは第一引数にモデルクラス名、第二引数にリクエストパラメータの名前を設定する。  
+次の表に従って、コントローラの各メソッドに対してポリシーによる制限がされる。
+|コントローラのメソッド|ポリシーのメソッド|
+|:---|:---|
+|index|viewAny|
+|show|view|
+|create|create|
+|store|create|
+|edit|update|
+|update|update|
+|destroy|delete|
