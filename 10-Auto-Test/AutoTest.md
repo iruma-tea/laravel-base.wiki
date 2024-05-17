@@ -34,3 +34,11 @@ GRANT ALL ON laravel_base_testing.* TO laravelusr@"%";   // ユーザーに権�
 
 - マイグレーション
   - php artisan migrate:fresh --seed --env=testing
+
+## 10.2. ユニットテスト
+ユニットテストを作成するには、--unitオプションを付与する
+```
+php artisan make:test BookTest --unit
+```
+(※) ファクトリを使用する場合、TestCaseの継承を変更する  
+PHPUnit → Tests\TestCase
