@@ -26,3 +26,10 @@ API用のルーティングファイル、**routes/api.php**がすでにある�
     - curl -X GET http://localhost:8000/api/messages
 
 ## 11.2. リソースによるJSONの作成
+場合によってはモデルの値をそのまま返されても困ることがある。  
+例えば、created_at, updated_atは不要だったり、モデルが保持していない情報も一緒に渡してほしい場合など。。  
+この場合、リソースという仕組みを使うと簡単に望み通りのJSONデータを作成することができる。   
+
+```
+php artisan make:resource MessageResource
+```
