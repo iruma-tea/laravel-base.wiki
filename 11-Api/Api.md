@@ -33,3 +33,8 @@ API用のルーティングファイル、**routes/api.php**がすでにある�
 ```
 php artisan make:resource MessageResource
 ```
+
+## 11.3. APIのテスト
+```
+php artisan make:test API/MessageTest
+```
